@@ -7,6 +7,7 @@ import { fmt, parseAmount, todayISO } from '../lib/format'
 import { INV_TYPES, invTypeLabel, openProject, projectStats, useOpenProject } from '../lib/invest'
 import type { InvKind, InvMove, InvProject, InvType } from '../lib/types'
 import { fmtDateLong } from '../components/DatePicker'
+import { NordLogo } from '../components/ui'
 
 const KIND_LABEL: Record<InvKind, string> = { capital: 'Investissement', depense: 'Dépense du projet', revenu: 'Revenu du projet', versement: 'Versé sur un compte' }
 const fmtDay = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })
@@ -200,7 +201,7 @@ export function InvProjectPage({ onBack }: { onBack: () => void }) {
           ))}
         </div>
       </section>
-      <p className="bp-foot">BY <b>NORD DIGITAL</b></p>
+      <p className="bp-foot">BY <NordLogo size={14} /> <b>GO NORD DIGITAL</b></p>
 
       {add === 'capital' && <InvestSheet projectId={p.id} onClose={() => setAdd(null)} />}
       {add && add !== 'capital' && <MoveSheet project={p} kind={add} dispo={s.dispo} onClose={() => setAdd(null)} />}

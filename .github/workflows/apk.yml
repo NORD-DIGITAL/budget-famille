@@ -45,7 +45,7 @@ jobs:
           tag_name: apk-latest
           name: Budget.Go.Family v${{ env.APP_V }}
           body: |
-            **Budget.Go.Family v${{ env.APP_V }}** — by NORD DIGITAL
+            **Budget.Go.Family v${{ env.APP_V }}** — by GO NORD DIGITAL
             Télécharge **Budget.Go.Family-${{ env.APP_V }}.apk** depuis ton téléphone Android, puis ouvre-le pour l'installer.
             Construit automatiquement à partir du commit ${{ github.sha }}.
           make_latest: true

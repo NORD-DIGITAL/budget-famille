@@ -4,6 +4,7 @@ import { Hand, Palette, Signal, Apple, Bean, Beef, Bike, BookOpen, CakeSlice, Ca
 import { useEffect, useState } from 'react'
 import { useBackHandler } from '../lib/back'
 import type { LucideIcon } from 'lucide-react'
+import nordIcone from '../assets/go-nord-digital-icone.svg'
 
 /* ---------- Icônes au trait pour catégories et comptes ---------- */
 const ICONS: [RegExp, LucideIcon][] = [
@@ -165,11 +166,16 @@ export function Wordmark({ className = '', dark }: { className?: string; dark?: 
   return <span className={`font-bold tracking-tight ${className}`}>Budget<span className="text-sun-500">.Go.</span><span className={dark ? 'text-white' : ''}>Family</span></span>
 }
 
-/** Signature obligatoire des projets NORD DIGITAL. */
+/** Icône officielle GO NORD DIGITAL (fichier d'origine, jamais redessiné ; fond propre, lisible sur tous les thèmes). */
+export function NordLogo({ size = 16 }: { size?: number }) {
+  return <img src={nordIcone} alt="" aria-hidden="true" width={size} height={size} style={{ display: 'inline-block', verticalAlign: 'middle', width: size, height: size }} />
+}
+
+/** Signature obligatoire des projets GO NORD DIGITAL : « By [icône] GO NORD DIGITAL ». */
 export function ByNord({ className = '', light, onHero }: { className?: string; light?: boolean; onHero?: boolean }) {
   return (
-    <p className={`text-center text-[0.6875rem] uppercase tracking-[0.18em] ${onHero ? 'hero-muted' : light ? 'text-neutral-500' : 'text-ink-muted'} ${className}`}>
-      by <span className={`font-semibold ${onHero ? '' : light ? 'text-neutral-300' : 'text-ink'}`}>NORD DIGITAL</span>
+    <p className={`flex items-center justify-center gap-1.5 text-center text-[0.6875rem] uppercase tracking-[0.18em] ${onHero ? 'hero-muted' : light ? 'text-neutral-500' : 'text-ink-muted'} ${className}`}>
+      by <NordLogo /> <span className={`font-semibold ${onHero ? '' : light ? 'text-neutral-300' : 'text-ink'}`}>GO NORD DIGITAL</span>
     </p>
   )
 }

@@ -174,7 +174,7 @@ function ForgotPassword({ initialEmail, onDone }: { initialEmail: string; onDone
     setStep('code'); setMsg({ t: 'ok', s: `Code envoyé à ${email.trim()}. Regarde aussi dans Spam.` })
   }
   const confirm = async () => {
-    if (code.length < 6) return setMsg({ t: 'err', s: 'Entre le code reçu par e-mail.' })
+    if (code.length < 8) return setMsg({ t: 'err', s: 'Entre les 8 chiffres du code reçu par e-mail.' })
     if (pwd.length < 6) return setMsg({ t: 'err', s: 'Mot de passe : 6 caractères minimum.' })
     if (pwd !== pwd2) return setMsg({ t: 'err', s: 'Les deux mots de passe ne sont pas identiques.' })
     setBusy(true); setMsg(null)
@@ -197,8 +197,8 @@ function ForgotPassword({ initialEmail, onDone }: { initialEmail: string; onDone
       ) : (
         <>
           <div><label className="label" htmlFor="fp-code">Code reçu par e-mail</label>
-            <input id="fp-code" className="input tabular text-center text-2xl font-semibold tracking-[0.3em]" inputMode="numeric" autoComplete="one-time-code" placeholder="••••••"
-              value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 10))} /></div>
+            <input id="fp-code" className="input tabular text-center text-2xl font-semibold tracking-[0.3em]" inputMode="numeric" autoComplete="one-time-code" placeholder="••••••••" maxLength={8} aria-label="Code à 8 chiffres reçu par e-mail"
+              value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 8))} /></div>
           <div><label className="label" htmlFor="fp-pwd">Nouveau mot de passe</label><PasswordInput id="fp-pwd" value={pwd} onChange={setPwd} autoComplete="new-password" /></div>
           <div><label className="label" htmlFor="fp-pwd2">Confirmer le mot de passe</label><PasswordInput id="fp-pwd2" value={pwd2} onChange={setPwd2} autoComplete="new-password" />
             {pwd2 && pwd !== pwd2 && <p className="mt-1.5 text-xs text-red-500">Les mots de passe ne correspondent pas.</p>}</div>

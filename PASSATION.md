@@ -106,3 +106,19 @@ Application de budget familial **Budget.Go.Family by NORD DIGITAL** (propriétai
 - **Portefeuille** : bouton « + » sur chaque compte (`src/components/AddMoney.tsx`), provenance obligatoire (autre compte → `account_transfers`, ou « Revenu » → opération de revenu). Historique d'un compte = toutes ses entrées et sorties (`AccountHistory.tsx`).
 - **Business Pro › Investir** (`src/screens/Invest.tsx`) : projets `inv_projects` (nom, activité, type vente/partenariat/autre) et mouvements `inv_moves` : capital (sort d'un compte), dépense et revenu (restent dans le projet), versement (vers un compte). En haut du projet : Capital, Dépenses, Revenus, disponible et résultat. Visible pour les membres du carnet, aussi dans le Journal.
 - SQL : `supabase/mouvements.sql` (après `paiements.sql`), appliqué le 03/11/2026.
+
+## Déménagement sur le VPS-2 et v3.12.0 (décembre 2026)
+- **Base** : Supabase auto-hébergé sur le VPS-2 (`/opt/supabase-budget`, projet `budget`, conteneurs `budget-*`), API publique
+  `https://api-budget.go-nord-digital.com` (Caddy : `/rest/v1`, `/auth/v1`, `/storage/v1` seulement ; CORS `https://localhost` et
+  `https://nord-digital.github.io`). L'ancien projet supabase.com (`lzvycmzrmxctklurdlsu`) est bloqué (min_version 31200) et gardé intact.
+- `.env` (suivi par git, décision de Sam-san) : URL et clé **publique** (anon) du VPS-2. Aucun secret dans le dépôt :
+  les secrets du VPS-2 sont dans KeePassXC.
+- Sauvegarde chaque nuit à 00:45 (14 nuits, restauration essayée), surveillance à :47, alertes à samsan@ et onja@.
+- Kit, plan et journal du déménagement : `~/deploiement-budget-vps2/` (PLAN.md) sur le PC de Sam-san.
+- v3.12.0 : signature « By [icône officielle] GO NORD DIGITAL » (`ByNord` / `NordLogo` dans `src/components/ui.tsx`,
+  icône `src/assets/go-nord-digital-icone.svg` = fichier d'origine `go-nord-digital-icone-arrondie-bleu.svg`) ; pieds de page
+  de Pro, Invest et Travail ; code « mot de passe oublié » à 8 chiffres (réglage Auth du cloud recopié) ; release « by GO NORD DIGITAL ».
+- Droits : la pile auto-hébergée donne par défaut ALL à anon / authenticated sur tout objet créé dans public. **Après chaque
+  nouvelle table ou fonction, faire les REVOKE voulus** (comme sur le cloud), puis vérifier avec `sql/droits.sql` du kit.
+- À faire après le déménagement (décision de Sam-san) : retirer EXECUTE à PUBLIC sur les 3 fonctions SECURITY DEFINER
+  `admin_message_mark_sender_read`, `check_account_carnet`, `nd_paiements_sync` (mise à jour séparée).

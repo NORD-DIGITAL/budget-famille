@@ -15,6 +15,7 @@ import { LegumesPage } from './Business'
 import { NordDigitalPage, loadNd, ndStats } from './NordDigital'
 import { InvestPanel, InvestSheet, InvProjectPage } from './Invest'
 import { openProject } from '../lib/invest'
+import { NordLogo } from '../components/ui'
 
 export type ProView = 'hub' | 'travail' | 'legumes' | 'nd' | 'projet'
 
@@ -120,7 +121,7 @@ export function ProPage({ onBack, initial = 'hub' }: { onBack?: () => void; init
         <p className="bp-hint">WhatsApp : {ADMIN_WHATSAPP_LOCAL}</p>
       </section>
 
-      <p className="bp-foot">BY <b>NORD DIGITAL</b></p>
+      <p className="bp-foot">BY <NordLogo size={14} /> <b>GO NORD DIGITAL</b></p>
       {ask && <AskSheet onClose={() => setAsk(false)} />}
       {invest && <InvestSheet onClose={() => setInvest(false)} onDone={() => setView('projet')} />}
     </div>

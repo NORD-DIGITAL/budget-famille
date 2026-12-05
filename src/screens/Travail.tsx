@@ -7,6 +7,7 @@ import { isNative } from '../lib/version'
 import { useBackHandler } from '../lib/back'
 import { addDays, dayLabel, hm, loadWork, occurrences, parseDay, remLabel, syncWorkReminders, ymd } from '../lib/travail'
 import type { WorkEvent, WorkNote, WorkTask } from '../lib/travail'
+import { NordLogo } from '../components/ui'
 
 const DAYS_AHEAD = 14
 const TIMED_REMINDERS: [number, string][] = [[5, '5 min avant'], [15, '15 min avant'], [30, '30 min avant'], [60, '1 h avant'], [1440, '1 jour avant']]
@@ -159,7 +160,7 @@ export function TravailPage() {
         </div>
       </div>
 
-      <p className="ct-foot">BY <b>NORD DIGITAL</b></p>
+      <p className="ct-foot">BY <NordLogo size={14} /> <b>GO NORD DIGITAL</b></p>
       {toast && <div className="ct-toast" role="status">{toast}</div>}
 
       {adding && <AddSheet kind={adding} act={act} onClose={() => setAdding(null)} />}
